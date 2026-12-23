@@ -1,0 +1,120 @@
+.energy-ring circle:first-child{stroke:var(--track);stroke-width:3}
+#ringLevel{stroke:var(--blue);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;transform-origin:center;transform:rotate(-90deg)}
+#magDetails[data-mode=standard] #ringLevel{display:none}
+#magDetails[data-mode=manual] .energy-ring{color:var(--amber)}
+#magDetails[data-mode=manual] #ringLevel{stroke:var(--amber)}
+.panel-link{color:var(--blue);font-size:12px;gap:4px;padding:0 3px}
+.panel-link svg{width:15px;height:15px}
+.result,.science{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.response-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-width:0}
+#responseTitle{font-size:15px}
+#responseHint{margin-top:2px;font-size:12px;max-width:66ch}
+#responseAction{min-height:33px;color:#112536;background:var(--blue);font-size:12px;font-weight:600}
+#responseAction:hover{background:#c9ecff}
+#windBudget{flex:0 0 39%;display:flex;flex-direction:column;gap:6px;min-width:0}
+.energy-label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#windThreshold{font-size:11px}
+#windStored{white-space:nowrap}
+#windStoredBar{height:4px}
+#chargeTime{font-weight:600;font-size:13px;color:var(--blue)}
+#modelTime{display:block;font-size:11px}
+.clock-rate button,.mag-actions .segments button{font-size:12px;min-height:26px;padding:0 8px}
+#windRows:not(.expanded)~#windModel .science:has(#windPower:not([hidden])){display:none}
+.wind-layout:has(#wind-noaa[aria-pressed=true]) #windRows:not(.expanded)~#windModel .science{display:flex}
+#windRows[hidden]~#windModel .science{display:none}
+.response-readings,.mag-flow{display:flex;align-items:center;gap:18px}
+.response-readings>span,.mag-flow span{display:grid;gap:3px;font-size:12px;color:var(--soft)}
+.response-readings b,.mag-flow b{color:var(--ink);font-size:14px;white-space:nowrap}
+.science:not(:has(#windPower[hidden])){justify-content:space-around}
+.science:not(:has(#windPower[hidden])) .response-readings{flex:1;justify-content:space-around}
+.science:not(:has(#windPower[hidden])) .mag-flow{flex:2;justify-content:space-around}
+.science:has(#windPower[hidden]){border-top:none;padding-top:0}
+.science:has(#windPower[hidden]) .response-readings>span{display:flex;gap:7px;align-items:baseline}
+#driverBz,#driverNet{color:var(--blue)}
+.mag-body .bar .panel-link{margin-left:auto}
+.mag-body .bar .close{margin-left:0}
+#magIntro{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+#magIntro p{margin-top:4px;font-size:13px}
+#magBudget{display:grid;align-items:start;grid-template-columns:minmax(310px,2fr) 3fr;gap:24px}
+#magBudget:has(#magDirect:not([hidden])){grid-template-columns:minmax(300px,1fr) minmax(358px,1.33fr) minmax(190px,.7fr)}
+#magBudget>*{min-width:0}
+.mag-head,.mag-actions,.mag-readings span{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mag-head{color:var(--soft)}
+#magEnergy{color:var(--ink);font-size:20px;letter-spacing:-.45px;margin-left:7px}
+#magPhase{color:var(--blue);white-space:nowrap;font-weight:550}
+.mag-balance .mag-flow{justify-content:space-between;margin:10px 0 13px;padding:10px 0;border-block:1px solid var(--line);gap:4px}
+.mag-balance .mag-flow span{font-size:11.5px}
+.mag-balance .mag-flow b{font-size:12px}
+#magFill{margin:8px 0 12px}
+#magEpsilon{color:var(--ink)}
+.mag-actions{flex-wrap:wrap;font-size:12px}
+.mag-actions .segments{margin-right:auto}
+.mag-actions>button{padding:0 7px}
+#magState{margin-top:12px;font-size:12px}
+#magFields{margin-top:8px;display:grid;gap:4px}
+#magDirect .segments button{font-size:12px;padding:0 4px}
+#magFields .wind-field{grid-template-columns:96px minmax(50px,1fr) 70px 43px;font-size:12px;gap:7px}
+#mag-range-release{--fill:linear-gradient(90deg,var(--blue) var(--actual),#477695 var(--actual) var(--level),var(--track) var(--level))}
+.mag-estimates{border-left:1px solid var(--line);padding-left:20px}
+.mag-readings{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-bottom:14px}
+.mag-readings span{color:var(--soft);font-size:12.5px}
+.mag-readings b{white-space:nowrap;color:var(--ink)}
+#magDirect:not([hidden])+.mag-estimates .mag-readings{grid-template-columns:1fr;gap:10px}
+#magDirect:not([hidden])+.mag-estimates .mag-readings span{font-size:12px}
+@media(max-width:1020px){
+  #magBudget:has(#magDirect:not([hidden])){grid-template-columns:1fr 1.2fr;gap:15px}
+  #magDirect:not([hidden])+.mag-estimates{grid-column:1/-1;border-left:none;padding:12px 0 0;border-top:1px solid var(--line)}
+  #magDirect:not([hidden])+.mag-estimates .mag-readings{grid-template-columns:repeat(4,1fr)}
+  .mag-readings span{flex-wrap:wrap}
+  .mag-actions>span{display:none}
+  #magBudget{gap:16px}
+  .mag-readings{gap:10px 16px}
+  .result{gap:13px}
+  #windBudget{flex-basis:42%}
+  .response-note{gap:8px}
+}
+@media(max-width:819px){
+  #magBudget,#magBudget:has(#magDirect:not([hidden])){grid-template-columns:1fr}
+  .mag-estimates{border-left:none;padding:0}
+  #magDirect:not([hidden])+.mag-estimates .mag-readings{grid-template-columns:1fr 1fr}
+  #magIntro{gap:14px}
+  #magIntro p,.mag-readings span{font-size:12px}
+  .mag-head{font-size:12px}
+  #magEnergy{font-size:16px}
+  #windBudget{flex-basis:45%}
+  .response-note{align-items:start;flex-direction:column}
+  #windThreshold{display:block}
+  .result{justify-content:space-between}
+  #responseTitle{font-size:14px}
+  #chargeTime{font-size:12px}
+  .clock-rate button{padding:0 5px}
+  .response-readings,.mag-flow,.science{gap:8px}
+  .science b{font-size:12px}
+  .science .mag-flow span,.response-readings>span{font-size:11px}
+}
+@media(max-width:698px){
+  .result{display:grid;grid-template-columns:1fr auto}
+  #windBudget{grid-row:2;grid-column:1/-1}
+  #windThreshold{display:inline}
+  .response-note{flex-direction:row;align-items:center;flex-wrap:wrap}
+  #trigger-link{align-self:start}
+  .science{flex-direction:column;align-items:stretch}
+  .science .response-readings,.science .mag-flow{flex-wrap:wrap}
+  .science .mag-flow{display:grid;grid-template-columns:1fr 1fr}
+  .science .response-readings>span,.science .mag-flow span{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  #magIntro{grid-template-columns:1fr}
+  #magFields .wind-field{grid-template-columns:90px minmax(45px,1fr) 63px 36px;gap:5px;font-size:11.5px}
+  #magDirect .segments button{font-size:11px;padding:0}
+  .mag-balance .mag-flow b{font-size:10.5px}
+  .mag-actions>button{padding-inline:5px}
+  .mag-actions .segments button{padding:0 6px}
+  .mag-readings span{align-items:start;flex-direction:column}
+  .mag-body .bar .segments{order:3;width:100%}
+  #responseHint{font-size:11.5px}
+}
+@media(max-width:380px){
+  #windThreshold{display:block}
+  .science .mag-flow{grid-template-columns:1fr}
+  #magDirect .segments button{font-size:10px}
+  .mag-balance .mag-flow b{font-size:10px}
+}

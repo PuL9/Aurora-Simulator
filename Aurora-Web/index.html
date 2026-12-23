@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Aurora · Vatnsnes</title>
+  <link rel="stylesheet" href="controls.css">
+</head>
+<body>
+  <main inert>
+    <canvas tabindex="0" aria-label="Vatnsnes, Iceland. Drag or use the arrow keys to look around."></canvas>
+    <div id="message" role="status">Loading the northern sky…</div>
+  </main>
+  <footer inert aria-label="Aurora controls">
+    <div class="settings">
+      <details id="weatherDetails" name="settings" class="station">
+        <summary id="weatherSummary" aria-label="Solar wind" title="Solar wind sources and measurements">
+          <svg class="station-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 11h12a4 4 0 1 0-4-4M2 16h23a4 4 0 1 0-4-4M5 21h12a4 4 0 1 1-4 4"/>
+          </svg>
+          <span class="legend">
+            <strong>Solar wind</strong>
+            <small><span id="windOrigin"></span><span id="windReading">Bz <span id="weatherBz">—</span> nT<span class="speed"> · <span id="weatherSpeed">—</span> km/s</span></span><span id="windSource">Waiting</span></small>
+          </span>
+        </summary>
+        <div class="drawer wind-body wind-layout">
+          <div class="bar">
+            <h2>Solar wind</h2>
+            <div class="segments source-choices" role="group" aria-label="Wind source">
+              <button id="wind-noaa" title="Show measurements at L1 and apply arrivals at Earth">NOAA</button>
+              <button id="wind-manual" title="Set the wind at Earth and let it drive storms">Manual</button>
+              <button id="wind-generated" title="Create a simulated wind profile">Generated</button>
+              <button id="wind-off" title="Use Kp without solar wind input">Kp only</button>
+            </div>
+            <div class="caption"><span id="windCaption"></span> <span id="weatherTime"></span></div>
+            <button class="close" aria-label="Close solar wind">×</button>
+          </div>
+          <div id="windRows"></div>
+          <div class="tools">
+            <button id="moreWind" class="disclose" aria-expanded="false" aria-controls="windRows">All 7 inputs</button>
+            <div id="windPresets" role="group" aria-label="Compare wind at 600 km/s">
+              <span>Compare</span>
+              <button id="wind-north" title="Northward preset at 600 km/s">North +10</button>
+              <button id="wind-south" title="Southward preset at 600 km/s">South −10</button>
+            </div>
+            <span id="windTransit" hidden></span>
+            <button id="holdKp" title="Keep the current Kp and stop live Kp updates">Hold Kp</button>
+            <button id="wind-reset" title="Restore all seven wind inputs">Reset wind</button>
+          </div>
+          <div id="windModel"></div>
+          <div class="wind-status">
+            <b id="weatherEffect"></b>
+            <progress id="windCharge" max="1" value="0" aria-label="Energy stored for the next substorm"></progress>
+            <p id="windHint"></p>
+          </div>
+        </div>
+      </details>
+      <div class="storm-control">
+        <button id="storm" aria-pressed="false" aria-describedby="stage" title="Start a local substorm at the current Kp">Start storm</button>
+        <div id="stage" role="status"></div>
+        <progress id="stormEnergy" hidden aria-label="Energy for wind-driven onset"></progress>
+      </div>
+      <div class="kp-control">
+        <label for="range">Kp <output id="value">—</output></label>
+        <div class="track">
+          <input id="range" type="range" value="4.5" min="0" max="9" step="0.1" aria-label="Planetary Kp index" title="Move to set Kp manually">
+          <div class="scale" aria-hidden="true"></div>
+        </div>
+        <div class="feed">
+          <button id="live" role="switch" aria-checked="false" title="Use the NOAA Kp estimate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.6 7.5a6.4 6.4 0 0 0 0 9m8.8-9a6.4 6.4 0 0 1 0 9M4.7 4.6a10.5 10.5 0 0 0 0 14.8m14.6-14.8a10.5 10.5 0 0 1 0 14.8"/></svg>
+            Live Kp
+          </button>
+          <span id="status" aria-live="polite">Manual</span>
+        </div>
+      </div>
+      <details id="viewDetails" name="settings">
+        <summary id="viewSummary" aria-label="View" title="Camera and Wallpaper preview">
+          <svg class="compass" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="20"/>
+            <path d="M22 3v5M22 36v5M3 22h5m28 0h5"/>
+            <g id="needle"><path d="M22 7 27 22 22 20 17 22Z"/><path d="M22 37 27 22 22 24 17 22Z"/></g>
+          </svg>
+          <strong>View</strong>
+        </summary>
+        <div class="drawer view-body">
+          <div class="bar"><h2>View</h2><button class="close" aria-label="Close view">×</button></div>
+          <div class="camera">
+            <div><h3>Camera</h3><p><span id="bearing"></span> &nbsp; <span id="angle"></span></p></div>
+            <div><button id="follow" aria-label="Follow cursor" aria-pressed="false">Follow cursor</button><button id="reset" title="Return to the bay view (Home)">Reset view</button></div>
+            <p>Drag the sky or use the arrow keys. Hold Shift for larger steps.</p>
+          </div>
+          <div class="renderer">
+            <h3>Wallpaper preview</h3>
+            <button id="wallMode" aria-pressed="false"><i aria-hidden="true"></i>Wallpaper</button>
+            <p>Try the lighter sky in this window. Turn it off for terrain and the energy model.</p>
+          </div>
+        </div>
+      </details>
+      <div class="actions">
+        <button id="about" aria-label="Controls and data sources" title="Controls and data sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.3 2.7C12.1 12.3 12 13 12 14m0 3v.1"/></svg>
+        </button>
+        <button id="quit" aria-label="Exit Aurora" title="Exit Aurora (Esc)">×</button>
+      </div>
+    </div>
+  </footer>
+  <dialog>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2>Vatnsnes, Iceland</h2>
+    <p>Drag the sky or use the arrow keys to look around. Aurora saves your view. Press Home to face Hindisvík Bay again.</p>
+    <p>With <strong>View → Follow</strong> on, move the cursor more than one third of the view to turn the camera. Small movements stay inside the dead zone. The camera turns up to 8° to either side.</p>
+    <p><strong>Live</strong> checks NOAA for the planetary Kp index every minute. Move the slider to set Kp manually. Local substorms can develop and fade at a steady Kp. The simulation speeds up time.</p>
+    <p class="sim-help"><strong>Solar wind → Manual</strong> enables wind-driven storms in Full. Set a positive Kp and try Bz −22 nT. A storm already started by button will finish first. Turn off <strong>Wind-driven</strong> to control storms with the button.</p>
+    <p><strong>Stored energy</strong> estimates the extra magnetic energy in Earth's magnetotail. The simulator uses 950 TJ as its threshold, based on one observed substorm. Real onset conditions vary. At 400 km/s, By +1 nT and Bz −22 nT, the model reaches this value from empty in about 13 seconds at 60×.</p>
+    <p>Open <strong>Magnetosphere → Direct</strong> to set phase and power yourself. Direct and Wind-driven keep separate energy budgets during this session.</p>
+    <p class="sim-help"><strong>Generated</strong> creates a wind pulse. Choose <strong>Generate wind</strong> to drive the energy model. <strong>Kp only</strong> switches the wind off. At low Kp only part of the arc may brighten. <strong>Stop storm</strong> lets it fade.</p>
+    <p class="sim-help"><strong>View → Wallpaper</strong> previews the lighter desktop renderer. Escape closes the open panel first. Press it again to return from the preview to Full.</p>
+    <small>Terrain adapted from ÍslandsDEM 1.0, © Náttúrufræðistofnun, Veðurstofa Íslands and Polar Geospatial Center, CC BY 4.0. Road data © OpenStreetMap contributors, ODbL, www.openstreetmap.org/copyright. Stars from the Yale BSC5 catalog via KPNO. Snow and shoreline details are simulated.</small>
+  </dialog>
+  <script>
+    const host=window.chrome?.webview??new EventTarget(), post=s=>host.postMessage?.(s);
+    let failed=false;
+    function fail(e){
+      if(failed)return;
+      failed=true;
+      const message=document.querySelector('#message');
+      message.textContent='Could not load the scene.';
+      if(window.chrome?.webview)post('error '+(e?.stack||e?.message||String(e)));
+      else{
+        if(e?.message)message.textContent+=' '+e.message;
+        console.error(e);
+      }
+    }
+    window.addEventListener('error',e=>fail(e.error||e.message||
+      Error('Keep index.html together with all the other files in Live/scene.')),true);
+    window.addEventListener('unhandledrejection',e=>fail(e.reason));
+  </script>
+  <script src="sky.js"></script>
+  <script src="noaa.js"></script>
+  <script src="weather.js"></script>
+  <script src="render.js"></script>
+  <script src="substorm.js"></script>
+  <script src="storm.js"></script>
+  <script src="wind-lab.js"></script>
+  <script src="wind-panel.js"></script>
+  <script src="curtains.js"></script>
+  <script src="road.js"></script>
+  <script src="land.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>
